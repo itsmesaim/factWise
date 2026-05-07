@@ -1,6 +1,3 @@
-// EmployeeGrid.jsx
-// using ag-grid v33+ Theming API — no CSS imports, no legacy mode
-
 import { useRef, useState, useCallback, useMemo } from "react";
 import { AgGridReact } from "ag-grid-react";
 import {
@@ -12,8 +9,6 @@ import {
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
-// custom dark grid theme using the new Theming API
-// themeQuartz is the base, colorSchemeDark flips it to dark, withParams customises it
 const darkGridTheme = themeQuartz.withPart(colorSchemeDark).withParams({
   backgroundColor: "#1C2128",
   foregroundColor: "#E6EDF3",
@@ -29,7 +24,7 @@ const darkGridTheme = themeQuartz.withPart(colorSchemeDark).withParams({
   columnBorder: false,
 });
 
-// --- Cell Renderers ---
+//  Cell Renderers 
 
 function SalaryCellRenderer({ value }) {
   if (!value && value !== 0) return <span className="mono-value">—</span>;
@@ -102,7 +97,6 @@ function DateCellRenderer({ value }) {
   );
 }
 
-// slightly muted department colors that work on dark bg
 const deptColors = {
   Engineering: "#58A6FF",
   Marketing: "#BC8CFF",
@@ -146,7 +140,7 @@ function NameCellRenderer({ data }) {
   );
 }
 
-// --- Main Component ---
+//  Main Component
 
 function EmployeeGrid({ rowData }) {
   const gridRef = useRef();
@@ -313,7 +307,6 @@ function EmployeeGrid({ rowData }) {
         </div>
       </div>
 
-      {/* no wrapper class needed — theming API handles all grid styling */}
       <div style={{ height: 560, width: "100%" }}>
         <AgGridReact
           ref={gridRef}

@@ -1,16 +1,38 @@
-# React + Vite
+# FactWise — Employee Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend SDE Assessment submission. Built a dashboard using AG Grid in React to display and explore employee data.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 18 + Vite
+- AG Grid Community v35
+- Plain CSS
+- pdfjs-dist (PDF upload)
+- SheetJS (Excel upload)
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+For PDF and Excel upload support:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install pdfjs-dist xlsx
+```
+
+## What's inside
+
+- AG Grid table with sorting, filtering, pagination
+- Custom cell renderers — salary, performance rating bar, department, skills, status
+- Quick search + CSV export
+- Upload your own dataset (JSON, CSV, PDF, XLSX) with a 5-row preview
+- Welcome screen on first load
+
+## Refs
+
+- [AG Grid Docs](https://www.ag-grid.com/react-data-grid/getting-started/)
+- [Theming API](https://www.ag-grid.com/react-data-grid/theming/)
+- [Cell Renderers](https://www.ag-grid.com/react-data-grid/component-cell-renderer/)

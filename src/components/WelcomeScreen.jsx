@@ -1,6 +1,3 @@
-// WelcomeScreen.jsx
-// shown on first load — full screen, not a modal
-
 import { useState, useRef, useCallback } from "react";
 import employees from "../data/employees";
 

@@ -1,6 +1,3 @@
-// StatsCard.jsx
-// just a simple card to show the summary numbers at the top
-
 function StatsCard({ label, value, sub, accent }) {
   return (
     <div

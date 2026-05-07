@@ -1,10 +1,7 @@
-// DatasetModal.jsx
-
 import { useState, useRef, useCallback } from "react";
 import employees from "../data/employees";
 
-// ---- parsers ----
-
+// Parsers
 function parseCSV(text) {
   const lines = text
     .trim()
@@ -26,7 +23,7 @@ function parseCSV(text) {
 }
 
 function parseJSON(text) {
-  // clean up common issues — trailing commas, smart quotes
+  // clean up common issues: trailing commas, smart quotes
   const cleaned = text
     .replace(/,\s*([}\]])/g, "$1") // remove trailing commas
     .replace(/[\u2018\u2019]/g, "'") // smart single quotes
@@ -40,12 +37,12 @@ function parseJSON(text) {
 }
 
 function extractJSONFromText(rawText) {
-  // PDF text can have line breaks inside JSON — normalize first
+  // PDF text can have line breaks inside JSON, normalize first
   const text = rawText.replace(/\n/g, " ").replace(/\s+/g, " ");
 
   const candidates = [];
 
-  // find all [ { ... } ] blocks — these are JSON arrays of objects
+  // find all [ { ... } ] blocks these are JSON arrays of objects
   const arrayRe = /\[\s*\{.+?\}\s*\]/g;
   for (const m of text.matchAll(arrayRe)) candidates.push(m[0]);
 
@@ -53,7 +50,7 @@ function extractJSONFromText(rawText) {
   const objRe = /\{\s*"[^"]+"\s*:\s*\[.+?\]\s*\}/g;
   for (const m of text.matchAll(objRe)) candidates.push(m[0]);
 
-  // try each candidate — return first one that actually parses
+  // try each candidate, return first one that actually parses
   for (const c of candidates) {
     try {
       const result = parseJSON(c);
@@ -67,7 +64,6 @@ function extractJSONFromText(rawText) {
 }
 
 // uses PDF.js to properly extract text from each page
-// pdfjs-dist needs: npm install pdfjs-dist
 async function parsePDF(file) {
   let pdfjsLib;
 
@@ -79,7 +75,7 @@ async function parsePDF(file) {
     );
   }
 
-  // point worker to the bundled file — vite handles this
+  // point worker to the bundled file. vite handles this
   pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
     "pdfjs-dist/build/pdf.worker.min.mjs",
     import.meta.url,
@@ -93,14 +89,12 @@ async function parsePDF(file) {
   for (let i = 1; i <= pdf.numPages; i++) {
     const page = await pdf.getPage(i);
     const content = await page.getTextContent();
-    // join items with space — keeps words from running together
     fullText += content.items.map((item) => item.str).join(" ") + "\n";
   }
 
   const result = extractJSONFromText(fullText);
   if (result) return result;
 
-  // last resort — maybe the whole text IS valid JSON
   try {
     return parseJSON(fullText.trim());
   } catch {
@@ -132,7 +126,7 @@ async function parseXLSX(file) {
   }
 }
 
-// ---- SampleCard ----
+//  SampleCard
 
 function SampleCard({ onSelect, isSelected }) {
   return (
@@ -170,7 +164,7 @@ function SampleCard({ onSelect, isSelected }) {
   );
 }
 
-// ---- UploadCard ----
+//  UploadCard
 
 function UploadCard({ onFileParsed, isSelected }) {
   const [dragging, setDragging] = useState(false);
@@ -287,7 +281,7 @@ function UploadCard({ onFileParsed, isSelected }) {
   );
 }
 
-// ---- PreviewTable ----
+//  PreviewTable
 
 function PreviewTable({ data }) {
   if (!data || !data.length) return null;
@@ -339,7 +333,7 @@ function PreviewTable({ data }) {
   );
 }
 
-// ---- Main Modal ----
+//  Main Modal
 
 function DatasetModal({ isOpen, onClose, onConfirm, isWelcome }) {
   const [mode, setMode] = useState(null);
